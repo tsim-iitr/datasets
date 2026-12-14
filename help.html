@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help and contact</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="help">
+  <header class="site-header" id="site-header"></header>
+
+  <main class="wrap detail stack">
+    <section class="intro">
+      <h1>Help and contact</h1>
+      <p>Answers to common questions, and how to reach us.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Frequently asked questions</h2>
+
+      <details>
+        <summary>Can I download data from this site?</summary>
+        <p>No. The site only lists what is available. After you request a dataset and the request is approved, we email you a download link.</p>
+      </details>
+      <details>
+        <summary>My download link has stopped working. What should I do?</summary>
+        <p>Download links expire. The expiry time is stated in the email that carried the link. Reply to that email and we will send a new one.</p>
+      </details>
+      <details>
+        <summary>The download is large and keeps failing. What can I do?</summary>
+        <p>Use a download manager or a command-line tool that can resume an interrupted download, and start well before the link expires. If it still fails, reply to our email and we can send the dataset in smaller parts.</p>
+      </details>
+      <details>
+        <summary>Who can request data?</summary>
+        <p>Anyone can send a request. Whether it is approved depends on the dataset's access conditions and your intended use. See <a href="access.html">Request access</a>.</p>
+      </details>
+      <details>
+        <summary>What is the difference between "Open" and "On request"?</summary>
+        <p>"Open" datasets are sent to anyone who asks. "On request" datasets need approval, and some may need a signed data use agreement.</p>
+      </details>
+      <details>
+        <summary>How long does a request take?</summary>
+        <p>We aim to reply within <span data-site="responseTime"></span>.</p>
+      </details>
+      <details>
+        <summary>Is there a charge?</summary>
+        <p><span class="todo">[State whether data is free for academic use and whether commercial use is charged.]</span></p>
+      </details>
+      <details>
+        <summary>The request button does nothing. What should I do?</summary>
+        <p>The button needs a mail program set up on your device. If nothing opens, use "Copy email text" and paste it into a new email to the address shown beside the button.</p>
+      </details>
+      <details>
+        <summary>Can I share the data with my co-authors or students?</summary>
+        <p>Not without asking. Name everyone who needs the data in your request, or email us to add them later.</p>
+      </details>
+      <details>
+        <summary>How do I cite a dataset?</summary>
+        <p>Use the citation shown on the dataset's page. If none is shown, ask us when you request the data.</p>
+      </details>
+      <details>
+        <summary>I found an error in a dataset. Who do I tell?</summary>
+        <p>Email us with the dataset name and a description of the problem. Corrections are noted in the "Last updated" date on the dataset's page.</p>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Contact</h2>
+      <dl class="meta">
+        <dt>Email</dt><dd><a data-site="contactEmail" data-mailto href="#"></a></dd>
+        <dt>Address</dt><dd data-site="contactAddress"></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="data/datasets.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Internal notes, not part of the public website
+docs/
+
+# Local preview settings
+.claude/

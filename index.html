@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Catalogue</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header" id="site-header"></header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-site="name"></h1>
+      <p data-site="tagline"></p>
+      <form class="hero-search" action="data.html" method="get" role="search">
+        <input type="search" name="q" aria-label="Search datasets" placeholder="Search datasets, for example traffic counts">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="btn-row">
+        <a class="btn secondary" href="data.html">Browse all datasets</a>
+        <a class="btn secondary" href="access.html">How to request access</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="stats" id="stats"></div>
+
+    <section class="section">
+      <h2>Who this is for</h2>
+      <p class="sub">The catalogue lists what data exists and what it covers. The data itself is shared by email after a request is approved.</p>
+      <ul class="grid">
+        <li class="panel"><h3>Researchers and students</h3><p>Find data for theses, model calibration and validation, and comparative studies.</p></li>
+        <li class="panel"><h3>Government and planning agencies</h3><p>See what evidence is available for a city or corridor before commissioning new surveys.</p></li>
+        <li class="panel"><h3>Industry and consultants</h3><p>Check coverage and formats, then discuss access terms with the lab.</p></li>
+        <li class="panel"><h3>Data contributors</h3><p>List a dataset you hold so that others can find it and request it through the lab.</p></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>How access works</h2>
+      <p class="sub">There is no login and nothing to download from this site.</p>
+      <ul class="grid">
+        <li class="panel"><span class="num">1</span><h3>Find a dataset</h3><p>Search or filter the catalogue and open the dataset's page to see its coverage and fields.</p></li>
+        <li class="panel"><span class="num">2</span><h3>Send a request</h3><p>The request button prepares an email. Add your name, institution and intended use.</p></li>
+        <li class="panel"><span class="num">3</span><h3>Review</h3><p>The lab checks the request against the access conditions for that dataset.</p></li>
+        <li class="panel"><span class="num">4</span><h3>Receive the data</h3><p>If approved, a download link is sent to you by email. The link expires, so download soon after it arrives.</p></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Browse by category</h2>
+      <p class="sub">Each category opens the catalogue with that filter applied.</p>
+      <ul class="grid" id="categories"></ul>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Recently updated</h2>
+        <a href="data.html">All datasets</a>
+      </div>
+      <ul class="cards" id="latest"></ul>
+    </section>
+
+    <section class="section callout">
+      <div>
+        <h2>Have data to share?</h2>
+        <p>The lab can list datasets from collaborators and partner agencies.</p>
+      </div>
+      <a class="btn" href="access.html#providers">Contribute a dataset</a>
+    </section>
+
+    <noscript><p class="empty">This site needs JavaScript to display the dataset list.</p></noscript>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="data/datasets.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

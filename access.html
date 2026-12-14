@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request access</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="access">
+  <header class="site-header" id="site-header"></header>
+
+  <main class="wrap detail stack">
+    <section class="intro">
+      <h1>Request access</h1>
+      <p>Datasets are shared by email after a short review. Nothing is downloaded from this site.</p>
+      <div class="jump">
+        <a class="btn secondary" href="#users">For data users</a>
+        <a class="btn secondary" href="#providers">For data providers</a>
+      </div>
+    </section>
+
+    <section class="panel" id="users">
+      <h2>For data users</h2>
+      <ol class="steps">
+        <li>Find the dataset in the <a href="data.html">catalogue</a> and open its page.</li>
+        <li>Use "Request access by email" on that page. It prepares an email with the dataset name filled in.</li>
+        <li>Complete your name, institution and intended use, then send it. Students should name their supervisor.</li>
+        <li>We review the request and reply by email with a download link or a follow-up question.</li>
+        <li>Download the file before the link expires. The expiry time is stated in our email. If you miss it, reply to that email and we will send a new link.</li>
+      </ol>
+      <p class="small">The download link is for you only. Do not forward it; anyone else who needs the data should be named in your request.</p>
+      <p class="small">Datasets marked "Open" are sent without review. Datasets marked "On request" need approval, and some may need a signed data use agreement.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Access conditions</h2>
+      <ul id="conditions"></ul>
+      <p class="small" style="margin-top:12px">These apply together with the <a href="terms.html">terms of use</a>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>General request</h2>
+      <p>To ask about several datasets, or about data not listed here, use this template.</p>
+      <div id="general-request"></div>
+    </section>
+
+    <section class="panel" id="providers">
+      <h2>For data providers</h2>
+      <p>If you hold transport data that could be listed here, tell us about it. You keep control of who receives it: requests for your data are passed to you or handled under conditions you set.</p>
+      <ol class="steps">
+        <li>Email a short description of the dataset using the template below.</li>
+        <li>We agree with you how it will be described and what the access conditions are.</li>
+        <li>The dataset is added to the catalogue, with you named as its source.</li>
+      </ol>
+      <div id="contribute-request"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="data/datasets.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
