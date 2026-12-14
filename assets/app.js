@@ -100,7 +100,7 @@
     $("site-header").innerHTML =
       '<div class="wrap"><a class="brand" href="index.html">' +
       (SITE.logo ? '<img src="' + esc(SITE.logo) + '" alt="' + esc(SITE.logoAlt) + '" width="48" height="48">' : "") +
-      "<span>" + esc(SITE.shortName) + "<small>" + esc(SITE.organisation) + "</small></span></a><nav aria-label=\"Main\">" +
+      "<span>" + esc(SITE.shortName) + "<small>" + esc(SITE.subtitle || SITE.organisation) + "</small></span></a><nav aria-label=\"Main\">" +
       links.map(function (l) {
         var current = page === l[2] || (page === "dataset" && l[2] === "catalogue");
         return '<a href="' + l[0] + '"' + (current ? ' aria-current="page"' : "") + ">" + l[1] + "</a>";
@@ -110,8 +110,7 @@
         '<div class="notice"><div class="wrap">This site is being set up. Datasets, resources and text in [square brackets] are placeholders, not real content.</div></div>');
     }
     $("site-footer").innerHTML =
-      '<div class="wrap footer-grid"><div><strong>' + esc(SITE.name) + "</strong><br>" + esc(SITE.organisation) +
-      (SITE.contactAddress ? "<br>" + esc(SITE.contactAddress) : "") +
+      '<div class="wrap footer-grid"><div><strong>' + esc(SITE.name) + "</strong><br>" + esc(SITE.contactAddress || SITE.organisation) +
       (SITE.labUrl ? '<a href="' + esc(SITE.labUrl) + '" style="margin-top:6px">Lab website</a>' : "") + "</div>" +
       '<div><a href="data.html">Datasets</a><a href="access.html">Request access</a><a href="resources.html">Resources</a></div>' +
       '<div><a href="about.html">About</a><a href="help.html">Help and contact</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a></div>' +

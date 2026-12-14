@@ -3,3 +3,6 @@ docs/
 
 # Local preview settings
 .claude/
+
+# Single-file build output
+build/

@@ -42,12 +42,23 @@ def main() -> None:
     views = "\n".join(f'<div data-view="{view}" hidden>\n{body_of(name)}\n</div>' for name, view in PAGES)
     css = (ROOT / "assets/style.css").read_text(encoding="utf-8")
     out = "\n".join([
+        "<!DOCTYPE html>",
+        '<html lang="en">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>TSim Lab Data Catalogue</title>",
-        '<meta name="claude:viewport-fit-sides" content="cover">',
+        '<meta name="claude:search" content="Catalogue of transport datasets held by TSim Lab, IIT Roorkee. '
+        "Browse, search and filter the dataset list, open a dataset to see what it covers, and copy a ready-made "
+        'email to request access. A multi-section site with cards, filters and a light or dark theme.">',
         f"<style>\n{css}\n[hidden] {{ display: none !important; }}\n</style>",
+        "</head>",
+        "<body>",
         HEADER, views, FOOTER,
         "<script>window.TEG_SPA = true;</script>",
         script("data/datasets.js"), script("assets/app.js"), script("tools/artifact-router.js"),
+        "</body>",
+        "</html>",
     ])
     pathlib.Path(sys.argv[1]).write_text(out + "\n", encoding="utf-8")
     print(f"wrote {sys.argv[1]} ({len(out) // 1024} KB)")

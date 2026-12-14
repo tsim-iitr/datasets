@@ -13,6 +13,8 @@
 window.SITE = {
   name: "TSim Lab Data Catalogue",
   shortName: "TSim Lab Data",
+  // Small line under the site name in the header.
+  subtitle: "Department of Civil Engineering, IIT Roorkee",
   organisation: "TSim Lab, Department of Civil Engineering, IIT Roorkee",
   // The lab's own website. Linked from the footer and the About page.
   labUrl: "https://tsim-iitr.github.io",
@@ -25,8 +27,8 @@ window.SITE = {
   // Address that receives access requests.
   contactEmail: "contact@tsim.iitr.ac.in",
 
-  // Shown in the footer and on the Help page. TODO: confirm.
-  contactAddress: "Department of Civil Engineering, IIT Roorkee, Roorkee 247667, Uttarakhand, India",
+  // Full postal address. Shown in the footer and on the About and Help pages. TODO: confirm.
+  contactAddress: "TSim Lab, Department of Civil Engineering, IIT Roorkee, Roorkee 247667, Uttarakhand, India",
 
   // Shown on the Help page: how long a requester should expect to wait. TODO: confirm.
   responseTime: "[number] working days",
