@@ -1,62 +1,65 @@
-# TSim Lab data catalogue
+# TSim Lab Data Catalogue
 
-Source of https://tsim-iitr.github.io/datasets
+This repository holds the dataset catalogue of TSim Lab, IIT Roorkee: **https://tsim-iitr.github.io/datasets**
 
-A static website listing the lab's datasets. Visitors browse the list and request access by email. There is no backend, no login, and no data stored on the site.
+The catalogue lists the transport datasets the lab holds and what each one covers. It stores no data. To get a dataset, a visitor emails a request from the dataset's page; the lab reviews it and, if approved, replies with a time-limited download link.
 
-## Pages
+- Lab website: https://tsim-iitr.github.io
+- Contact: contact@tsim.iitr.ac.in
 
-| File | Page |
+## How the site is built
+
+A static site with no build step, no backend and no login. Pushing to `main` publishes it through GitHub Pages within a few minutes.
+
+| File | Purpose |
 | --- | --- |
-| `index.html` | Home: search, audiences, how access works, categories, recent datasets. |
+| `data/datasets.js` | **All data and settings:** site name, contact details, access conditions, the dataset list and the resources list. |
+| `index.html` | Home: search, who the catalogue is for, how access works, categories, recently updated datasets. |
 | `data.html` | Catalogue with search and filters. Accepts `?q=`, `?category=`, `?format=`, `?access=`. |
 | `dataset.html` | One dataset (`dataset.html?id=<id>`), with the request-by-email button. |
 | `access.html` | How to request access, access conditions, and how to contribute a dataset. |
-| `resources.html` | Guides, publications and tools. |
-| `about.html` | About the lab. |
+| `resources.html` | Links to the lab website, publications and code. |
+| `about.html` | About the lab and the catalogue. |
 | `help.html` | Frequently asked questions and contact details. |
-| `terms.html`, `privacy.html` | Terms of use and privacy statement (drafts). |
+| `terms.html`, `privacy.html` | Terms of use and privacy statement. |
+| `assets/app.js`, `assets/style.css` | Page logic and styling. The header, footer and navigation are generated in `app.js`. |
 
-`assets/app.js` and `assets/style.css` hold the page logic and styling. The header, footer and navigation are generated in `app.js`, so a new page or a renamed link is changed there once.
+## Add or change a dataset
 
-## Where to edit
+Open `data/datasets.js`, copy one `{ ... }` block inside `DATASETS`, and edit the values.
 
-**`data/datasets.js`** holds everything that is data:
+- `id` must be unique, lowercase, with no spaces. It appears in the page address and in the subject of request emails.
+- `access` must be exactly `"Open"` or `"On request"`.
+- The Category, Format and Access filters and the home page category tiles are built from the values you use, so keep spelling consistent (`"CSV"` and `"csv"` would appear as two options).
+- `updated` should be `YYYY-MM-DD`; the home page shows the three most recent.
+- `size` should give the download size, since download links expire.
+- Leave unknown fields as `""`; empty fields are hidden.
 
-- `SITE`: name, organisation, logo (`assets/iitr-logo.jpg`), contact email, address, response time, access conditions.
-- `DATASETS`: one `{ ... }` block per dataset.
-- `RESOURCES`: one block per item on the Resources page.
+Items on the Resources page are edited the same way, in `RESOURCES` in the same file.
 
-**The HTML pages** hold the fixed text. Placeholder text is wrapped like this:
+## Edit page text
+
+Fixed text lives in the HTML pages. Text still to be written is wrapped like this:
 
 ```html
 <span class="todo">[What to write here.]</span>
 ```
 
-Replace the whole span with real text. To list every remaining placeholder:
+Replace the whole span with real text. To list everything still unfinished:
 
 ```bash
 grep -n "TODO\|class=\"todo\"\|Example:\|Placeholder" -r . --include=*.html --include=*.js
 ```
 
-## Add or change a dataset
+## Status
 
-Copy one block inside `DATASETS` and edit the values.
+The site is live but still being set up, and shows a yellow banner saying so. Remaining:
 
-- `id` must be unique, lowercase, with no spaces.
-- `access` must be exactly `"Open"` or `"On request"`.
-- The Category, Format and Access filters and the home page category tiles are built from the values you use, so keep spelling consistent (`"CSV"` and `"csv"` would appear as two options).
-- `updated` should be `YYYY-MM-DD`; the home page shows the three most recent.
-- Leave unknown fields as `""`; empty fields are hidden.
-
-## Before going live
-
-1. Confirm `contactEmail` (currently `contact@tsim.iitr.ac.in`) reaches a monitored mailbox. The address is visible to anyone, so expect some spam.
-2. Replace the example datasets and resources.
-3. Replace `accessConditions` and `responseTime`; confirm `name`, `shortName`, `organisation`, `contactAddress`.
-4. Fill the placeholders in `about.html`, `help.html`, `terms.html`, `privacy.html`.
-5. Have the terms of use and privacy statement approved by the lab. They are generic drafts, not legal text.
-6. Set `showSampleNotice: false` to remove the yellow banner.
+1. Replace the example datasets with real ones.
+2. Replace `accessConditions` and `responseTime` in `data/datasets.js`.
+3. Fill the placeholders in `about.html`, `help.html` and `privacy.html`.
+4. Have the terms of use and privacy statement approved by the lab. They are generic drafts, not legal text.
+5. Set `showSampleNotice: false` in `data/datasets.js` to remove the banner.
 
 ## Preview locally
 
@@ -66,22 +69,16 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. Opening `index.html` directly in a browser also works.
 
-## Deploy
-
-Copy the whole folder (the `.claude` folder is not needed) to any web server, or push it to a GitHub repository and enable GitHub Pages. No build step.
-
-## Limits of this design
+## Known limits
 
 - Requests use a `mailto:` link, which needs a mail program on the visitor's device. Every request block also shows the address and the text to copy.
-- There is no record of requests on the site; the mailbox is the record.
+- The site keeps no record of requests; the mailbox is the record.
 - The dataset list needs JavaScript to display.
 
-## Artifact version
+## Single-file build
 
-The site is also published as a single-page Claude artifact for previewing and sharing with the lab. It is built from the same files:
+`tools/build_artifact.py` packs the whole site into one HTML file, for previewing it as a single page. It is not needed for the website.
 
 ```bash
 python3 tools/build_artifact.py /path/to/output.html
 ```
-
-The output must be republished after any edit for the artifact to change. `tools/` is needed only for this build, not for the website.
