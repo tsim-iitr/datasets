@@ -8,7 +8,7 @@ A static website listing the lab's datasets. Visitors browse the list and reques
 
 | File | Page |
 | --- | --- |
-| `index.html` | Home: search, counts, audiences, how access works, categories, recent datasets. |
+| `index.html` | Home: search, audiences, how access works, categories, recent datasets. |
 | `data.html` | Catalogue with search and filters. Accepts `?q=`, `?category=`, `?format=`, `?access=`. |
 | `dataset.html` | One dataset (`dataset.html?id=<id>`), with the request-by-email button. |
 | `access.html` | How to request access, access conditions, and how to contribute a dataset. |
@@ -45,7 +45,7 @@ Copy one block inside `DATASETS` and edit the values.
 
 - `id` must be unique, lowercase, with no spaces.
 - `access` must be exactly `"Open"` or `"On request"`.
-- The Category, Format and Access filters, the home page counts and the category tiles are built from the values you use, so keep spelling consistent (`"CSV"` and `"csv"` would appear as two options).
+- The Category, Format and Access filters and the home page category tiles are built from the values you use, so keep spelling consistent (`"CSV"` and `"csv"` would appear as two options).
 - `updated` should be `YYYY-MM-DD`; the home page shows the three most recent.
 - Leave unknown fields as `""`; empty fields are hidden.
 

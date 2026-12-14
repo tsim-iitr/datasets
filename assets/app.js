@@ -136,11 +136,6 @@
   /* Home page */
   function home() {
     var categories = unique("category");
-    var open = DATA.filter(function (d) { return d.access === "Open"; }).length;
-    $("stats").innerHTML = [[DATA.length, "datasets"], [Object.keys(categories).length, "categories"],
-      [open, "open"], [DATA.length - open, "on request"]].map(function (s) {
-      return "<div><strong>" + s[0] + "</strong><span>" + s[1] + "</span></div>";
-    }).join("");
     $("categories").innerHTML = Object.keys(categories).sort().map(function (c) {
       return '<li><a class="tile" href="data.html?category=' + encodeURIComponent(c) + '"><strong>' + esc(c) +
         "</strong><span>" + categories[c] + (categories[c] === 1 ? " dataset" : " datasets") + "</span></a></li>";

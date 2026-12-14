@@ -178,31 +178,5 @@ window.RESOURCES = [
     type: "Code",
     description: "The lab's public repositories, including simulation scenarios and traffic datasets.",
     link: "https://github.com/tsim-iitr"
-  },
-
-  // ---- EXAMPLE ENTRIES: placeholders. Replace with real resources. ----
-  {
-    title: "Example: Data dictionary and file formats",
-    type: "Guide",
-    description: "Placeholder entry. A document describing field names, units and file layouts used across the datasets.",
-    link: ""
-  },
-  {
-    title: "Example: How to cite datasets from this catalogue",
-    type: "Guide",
-    description: "Placeholder entry. The citation format requesters should use in publications.",
-    link: ""
-  },
-  {
-    title: "Example: Publication that uses a dataset",
-    type: "Publication",
-    description: "Placeholder entry. Authors, year, title and venue of a paper based on data in this catalogue.",
-    link: ""
-  },
-  {
-    title: "Example: Processing scripts",
-    type: "Tool",
-    description: "Placeholder entry. Code used to clean or convert a dataset, with a link to its repository.",
-    link: ""
   }
 ];
